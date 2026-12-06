@@ -1,0 +1,16 @@
+[Unit]
+Description=Fit Bot (Discord)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fitbot
+WorkingDirectory=/opt/fitbot
+EnvironmentFile=/opt/fitbot/.env
+ExecStart=/opt/fitbot/.venv/bin/python -m fitbot
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
