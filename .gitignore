@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Bot data: database and saved fit photos
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
