@@ -46,14 +46,12 @@ Tests: `.venv\Scripts\python -m pytest`. On Mac/Linux, use `python3` and `.venv/
 
 Hetzner's US servers are in Ashburn, VA and Hillsboro, OR, and there's no Midwest location. Location barely matters for a Discord bot, so pick **Ashburn**. The cheapest shared-CPU plan is plenty. Use Ubuntu 24.04.
 
-The repo is private, so the server needs a key to download it. On GitHub: Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token. Pick **Only select repositories** → `fit_bot`, and under Repository permissions set **Contents: Read-only**. Copy the token. It can only read this one repo, and it gets saved on the server so `git pull` works later.
-
-On the server, as root (replace `YOUR_TOKEN`):
+On the server, as root:
 
 ```bash
 apt update && apt install -y python3-venv git
 useradd --system --home-dir /opt/fitbot fitbot
-git clone https://x-access-token:YOUR_TOKEN@github.com/nbortzfield/fit_bot.git /opt/fitbot
+git clone https://github.com/nbortzfield/fit_bot.git /opt/fitbot
 cd /opt/fitbot
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env && nano .env          # fill in token + IDs
